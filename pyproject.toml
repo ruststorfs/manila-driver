@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ruststorfs-manila-driver"
+version = "1.3.0"
+description = "Official OpenStack Manila Shared File Systems Driver for RustStorFS"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "HoanNV (RustStorFS)", email = "contact@ruststorfs.com"},
+]
+
+[project.urls]
+Homepage = "https://ruststorfs.com"
+Repository = "https://github.com/ruststorfs/manila-driver"
+Documentation = "https://github.com/ruststorfs/ruststorfs/blob/main/docs/architecture/09-openstack-manila-integration.md"
+
+[tool.setuptools.packages.find]
+include = ["manila*", "ruststorfs*"]

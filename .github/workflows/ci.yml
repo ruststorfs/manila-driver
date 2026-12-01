@@ -1,0 +1,23 @@
+name: Unit Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run standalone Manila driver syntax & unit checks
+        run: |
+          python3 -m py_compile manila/share/drivers/ruststorfs/driver.py ruststorfs/client_helper.py tests/test_manila_driver.py
+          PYTHONPATH=. python3 -m unittest tests.test_manila_driver.TestRuststorFSDriverUnit -v
